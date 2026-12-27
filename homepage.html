@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Family Secret Pals</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eadcff, #ffd8ed, #fff2b8);
+      color: #49235f;
+      text-align: center;
+    }
+    .card {
+      max-width: 480px;
+      margin: 60px auto;
+      padding: 30px 20px;
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 5px 20px #0002;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+    input {
+      border: 1px solid #ccc;
+    }
+    button {
+      border: none;
+      background: #a64bd6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Join Family Secret Pals!</h1>
+    <p>One family. A little mystery. A lot of love.</p>
+
+    <p>Enter your name to register.</p>
+
+    <input
+      type="text"
+      id="registrationName"
+      placeholder="Your full name"
+      maxlength="60"
+    >
+
+    <button type="button">
+      Join the fun!
+    </button>
+
+    <p id="registrationResult"></p>
+  </div>
+</body>
+</html>
