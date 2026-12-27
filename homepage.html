@@ -2,155 +2,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Join Family Secret Pals</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 25px;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #eadcff, #ffd8ed, #fff2b8);
-      color: #49235f;
-      text-align: center;
-    }
-    .card {
-      max-width: 480px;
-      margin: 60px auto;
-      padding: 30px 20px;
-      background: white;
-      border-radius: 22px;
-      box-shadow: 0 5px 20px #0002;
-    }
-    input, button {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 15px;
-      margin-top: 15px;
-      border-radius: 12px;
-      font-size: 16px;
-    }
-    input {
-      border: 1px solid #ccc;
-    }
-    button {
-      border: none;
-      background: #a64bd6;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Family Secret Pals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eee5ff,#ffe4f2,#fff2c9);color:#39264f}
+nav{max-width:800px;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+nav a{background:white;color:#8b3db5;text-decoration:none;padding:11px 13px;border-radius:12px;font-weight:bold}
+main{max-width:650px;margin:20px auto;background:white;padding:28px;border-radius:24px;box-shadow:0 8px 30px #5b3b6b20}
+h1{text-align:center;color:#8b3db5}
+h2{color:#a13d91}
+section{margin-top:20px;padding:18px;background:#faf6ff;border-radius:16px}
+input,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #d9cce8;font-size:16px}
+button{background:#a43bb0;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{text-align:center;white-space:pre-wrap;font-weight:bold}
+.small{text-align:center;color:#766780}
+.pin{font-size:34px;font-weight:bold;letter-spacing:8px;text-align:center;color:#8b3db5;background:#f2e5ff;padding:18px;border-radius:14px}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>Join Family Secret Pals!</h1>
-    <p>One family. A little mystery. A lot of love.</p>
 
-    <p>Enter your name to register.</p>
-<p id="publicRegistrationStatus">Checking registration...</p>
-    <input
-      type="text"
-      id="registrationName"
-      placeholder="Your full name"
-      maxlength="60"
-    >
+<nav aria-label="Main navigation">
+<a href="index.html">🏠 Home</a>
+<a href="homepage.html">🎉 Register</a>
+<a href="participant.html">🎁 My Secret Pal</a>
+<a href="organizer.html">⚙️ Organiser</a>
+</nav>
 
-    <button type="button" id="registerButton">Join the fun!</button>
+<main>
+<h1>🎉 Join Family Secret Pals!</h1>
+<p class="small">One family. A little mystery. A lot of love.</p>
 
-    <p id="registrationResult"></p>
-    <button type="button" onclick="window.location.href='index.html'">
-  Back to Home
-    </button>
-  </div>
-  
-</body>
-</html>
+<section>
+<h2>💛 Our family celebration</h2>
+<p><strong>Date:</strong> Saturday, 27 March 2027</p>
+<p><strong>Time:</strong> 12:00 PM</p>
+<p><strong>Gift budget:</strong> Up to R500 per person</p>
+<p>There's no pressure to spend the full amount. The fun is in the thought!</p>
+</section>
+
+<section>
+<h2>📝 Sign up</h2>
+<p id="publicRegistrationStatus" class="status">Checking registration...</p>
+
+<div id="registrationForm">
+<label for="registrationName">Your full name</label>
+<input type="text" id="registrationName" placeholder="Enter your full name" maxlength="60" autocomplete="name">
+<button type="button" id="registerButton">Join the fun! 💜</button>
+</div>
+
+<div id="registrationSuccess" hidden>
+<h2>You're registered! 🎉</h2>
+<p>Your personal four-digit PIN is:</p>
+<p class="pin" id="assignedPin"></p>
+<p><strong>Keep this PIN private.</strong> You'll need it to open your participant page.</p>
+<p>Save it somewhere safe. It will not be shown again after you leave this page.</p>
+<a href="participant.html">Go to My Secret Pal page →</a>
+</div>
+
+<p id="registrationResult" class="status" role="status"></p>
+</section>
+
+<p class="small"><a href="index.html">← Back to the event homepage</a></p>
+</main>
+
 <script>
-const API_URL = "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
-const SUPABASE_KEY = "sb_publishable_BRdw8RssZffbb6-B7wMo3A_3CaZQzhB";
+const API = "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
 
-const statusText = document.getElementById("publicRegistrationStatus");
-const nameInput = document.getElementById("registrationName");
-const registerButton = document.getElementById("registerButton");
+let registrationOpen = false;
+
+async function request(action, extra = {}) {
+  const response = await fetch(API, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({action, ...extra})
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.error) {
+    throw new Error(data.error || "Something went wrong.");
+  }
+
+  return data;
+}
+
+function show(id, message) {
+  document.getElementById(id).textContent = message;
+}
 
 async function checkRegistration() {
   try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY
-      },
-      body: JSON.stringify({
-        action: "get_registration"
-      })
-    });
+    const data = await request("get_registration");
 
-    const data = await response.json();
+    registrationOpen = Boolean(
+      data.registration_open ?? data.is_open ?? data.open
+    );
 
-    if (!response.ok || data.error) {
-      throw new Error("Could not check registration.");
-    }
+    const status = document.getElementById("publicRegistrationStatus");
+    const form = document.getElementById("registrationForm");
 
-    if (data.registration_open) {
-      statusText.textContent = "Registration is open! Join the fun.";
-      registerButton.disabled = false;
+    if (registrationOpen) {
+      status.textContent = "🟢 Registration is OPEN! Come join us!";
+      form.hidden = false;
     } else {
-      statusText.textContent = "Registration is currently closed.";
-      registerButton.disabled = true;
+      status.textContent = "💜 Registration is currently closed. Please check back later.";
+      form.hidden = true;
     }
-
   } catch (error) {
-    statusText.textContent = "Unable to check registration. Please try again later.";
-    registerButton.disabled = true;
+    show("publicRegistrationStatus", "We couldn't check registration. Please refresh the page.");
+    document.getElementById("registrationForm").hidden = true;
   }
 }
 
-registerButton.addEventListener("click", async function() {
-  const name = nameInput.value.trim();
+async function register() {
+  const name = document.getElementById("registrationName").value.trim();
+  const button = document.getElementById("registerButton");
 
-  if (!name) {
-    statusText.textContent = "Please enter your name first.";
+  if (name.length < 2) {
+    show("registrationResult", "Please enter your full name.");
     return;
   }
 
-  registerButton.disabled = true;
-  statusText.textContent = "Registering...";
+  if (!registrationOpen) {
+    show("registrationResult", "Registration is closed.");
+    return;
+  }
+
+  button.disabled = true;
+  show("registrationResult", "Registering you...");
 
   try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY
-      },
-      body: JSON.stringify({
-        action: "register_participant",
-        name: name
-      })
-    });
+    const data = await request("register_participant", {name});
 
-    const data = await response.json();
+    const pin = data.pin || data.participant_pin;
 
-    if (!response.ok || data.error) {
-      throw new Error(data.error || "Registration failed.");
+    if (!pin) {
+      throw new Error("Registration response did not include a PIN. Please contact the organiser before registering again.");
     }
 
-    statusText.textContent =
-      "You're registered! Your private 4-digit PIN is: " +
-      data.pin +
-      ". Save it somewhere safe. It will only be shown once.";
-
-    nameInput.disabled = true;
-    registerButton.style.display = "none";
+    document.getElementById("assignedPin").textContent = pin;
+    document.getElementById("registrationSuccess").hidden = false;
+    document.getElementById("registrationForm").hidden = true;
+    show("registrationResult", "Welcome to Family Secret Pals! 💜");
 
   } catch (error) {
-    statusText.textContent = error.message;
-    registerButton.disabled = false;
-    checkRegistration();
+    show("registrationResult", error.message);
+    button.disabled = false;
   }
-});
+}
 
+document.getElementById("registerButton").addEventListener("click", register);
 checkRegistration();
 </script>
+</body>
+</html>
