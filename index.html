@@ -572,8 +572,9 @@ document.getElementById("testConnection").addEventListener("click", async () => 
       result.style.color = "red";
     }
   } catch (error) {
-    result.textContent = "Could not reach Supabase. Please check your connection.";
-    result.style.color = "red";
+  result.textContent = "Connection error: " + error.message;
+  result.style.color = "red";
+  console.error(error);
   }
 });
 </script>
