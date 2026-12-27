@@ -408,6 +408,107 @@ async function testConnection() {
     message.textContent = "Connection error: " + error.message;
   }
   }
+  
+const SECRET_PALS_URL =
+  "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
+
+const SECRET_PALS_KEY =
+  "sb_publishable_BRdw8RssZffbb6-B7wMo3A_3CaZQzhB";
+
+async function organizerAction(action, extra = {}) {
+  const response = await fetch(SECRET_PALS_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SECRET_PALS_KEY,
+      "x-organizer-secret": organizerSessionSecret
+    },
+    body: JSON.stringify({ action, ...extra })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Something went wrong.");
+  }
+
+  return data;
+}
+
+async function loadOrganizerDashboard() {
+  const status = document.getElementById("registrationStatus");
+  const list = document.getElementById("participantList");
+  const drawButton = document.getElementById("drawButton");
+
+  try {
+    const registration = await organizerAction("get_registration");
+    const isOpen = registration.registration_open;
+
+    status.textContent = isOpen
+      ? "Registration is OPEN"
+      : "Registration is CLOSED";
+
+    drawButton.disabled = isOpen;
+
+    const result = await organizerAction("list_participants");
+    list.innerHTML = "";
+
+    if (!result.participants.length) {
+      list.innerHTML = "<li>No participants registered yet.</li>";
+    } else {
+      result.participants.forEach(person => {
+        const item = document.createElement("li");
+        item.textContent = person.name;
+        list.appendChild(item);
+      });
+    }
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+async function openRegistration() {
+  const message = document.getElementById("registrationMessage");
+
+  try {
+    await organizerAction("set_registration", { open: true });
+    message.textContent = "Registration is now OPEN!";
+    await loadOrganizerDashboard();
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+async function closeRegistration() {
+  const message = document.getElementById("registrationMessage");
+
+  try {
+    await organizerAction("set_registration", { open: false });
+    message.textContent = "Registration is now CLOSED!";
+    await loadOrganizerDashboard();
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+async function runSecretPalDraw() {
+  const message = document.getElementById("drawMessage");
+
+  if (!confirm("Are you sure you want to run the Secret Pal draw?")) {
+    return;
+  }
+
+  message.textContent = "Running the draw...";
+
+  try {
+    const result = await organizerAction("draw");
+    message.textContent = result.message;
+    await loadOrganizerDashboard();
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
 </script>
 
 </body>
