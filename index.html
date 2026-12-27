@@ -233,23 +233,41 @@ footer {
   </div>
   
 <div class="card" id="organizerDashboard" style="display:none;">
+
   <h2>Family Organiser Dashboard</h2>
-  <p>Add your family members below.</p>
 
-  <input
-    type="text"
-    id="participantName"
-    placeholder="Family member's name"
-  >
+  <h3>Registration Control</h3>
+  <p id="registrationStatus">Registration is currently closed.</p>
 
-  <button onclick="addParticipant()">Add family member</button>
+  <button onclick="openRegistration()">
+    Open Registration
+  </button>
 
-  <p id="participantMessage"></p>
+  <button onclick="closeRegistration()">
+    Close Registration
+  </button>
 
-  <h3>Participants</h3>
+  <p id="registrationMessage"></p>
+
+  <hr>
+
+  <h3>Registered Participants</h3>
+
   <ul id="participantList">
-    <li>No participants added yet.</li>
+    <li>Loading participants...</li>
   </ul>
+
+  <hr>
+
+  <h3>Secret Pal Draw</h3>
+  <p>Close registration before running the draw.</p>
+
+  <button onclick="runSecretPalDraw()" id="drawButton" disabled>
+    Run Secret Pal Draw
+  </button>
+
+  <p id="drawMessage"></p>
+
 </div>
 
 </section>
