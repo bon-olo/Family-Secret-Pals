@@ -1,1 +1,287 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Secret Pal | Family Secret Pals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eee5ff,#ffe4f2,#fff2c9);color:#39264f}
+.navigation{max-width:700px;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.navigation a{background:white;color:#8b3db5;text-decoration:none;padding:11px 13px;border-radius:12px;font-weight:bold;box-shadow:0 3px 10px #5b3b6b15}
+.navigation a:hover{background:#f5e5ff}
+main{max-width:650px;margin:20px auto;background:white;padding:26px;border-radius:24px;box-shadow:0 8px 30px #5b3b6b20}
+h1{text-align:center;color:#8b3db5}
+h2{color:#a13d91}
+input,textarea,button{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #d9cce8;font-size:16px}
+button{background:#a43bb0;color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#26a6a0}
+section{margin-top:22px;padding:18px;background:#faf6ff;border-radius:16px}
+.hidden{display:none}
+.status{font-weight:bold;text-align:center;white-space:pre-wrap}
+.small{text-align:center;color:#766780}
+</style>
+</head>
+<body>
+
+<nav class="navigation" aria-label="Main navigation">
+<a href="index.html">🏠 Home</a>
+<a href="homepage.html">🎉 Register</a>
+<a href="participant.html">🎁 My Secret Pal</a>
+<a href="organizer.html">⚙️ Organiser</a>
+</nav>
+
+<main>
+<h1>💜 Your Secret Pals Page 💛</h1>
+<p class="small">Your little corner of the family surprise!</p>
+
+<section id="login">
+<h2>Enter your PIN</h2>
+<p>Enter the unique four-digit PIN you received when you registered.</p>
+<input id="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Your 4-digit PIN" autocomplete="one-time-code">
+<button id="loginButton">Open my page</button>
+<p id="status" class="status" role="status"></p>
+</section>
+
+<div id="privatePage" class="hidden">
+<h1 id="greeting">Hello!</h1>
+
+<section>
+<h2>🎁 Your Secret Pal</h2>
+<p id="assignment">Loading your assignment...</p>
+</section>
+
+<section>
+<h2>🌈 My Wishlist</h2>
+<label for="colours">Favourite colours</label>
+<input id="colours" placeholder="Your favourite colours">
+
+<label for="snacks">Favourite snacks</label>
+<input id="snacks" placeholder="Snacks you enjoy">
+
+<label for="hobbies">Hobbies</label>
+<input id="hobbies" placeholder="Your hobbies">
+
+<label for="interests">Interests</label>
+<input id="interests" placeholder="Things you enjoy">
+
+<label for="ideas">Gift ideas (up to R500)</label>
+<textarea id="ideas" rows="3" placeholder="A few gift ideas"></textarea>
+
+<label for="notWanted">Things I would not like</label>
+<textarea id="notWanted" rows="2" placeholder="Anything to avoid"></textarea>
+
+<button id="saveWishlist">Save my wishlist</button>
+<p id="wishlistStatus" class="status" role="status"></p>
+</section>
+
+<section>
+<h2>💌 Send an anonymous clue</h2>
+<textarea id="clue" rows="3" maxlength="500" placeholder="Write a friendly clue or message..."></textarea>
+<button class="secondary" id="sendClue">Send clue</button>
+<p id="clueStatus" class="status" role="status"></p>
+</section>
+
+<section>
+<h2>📬 Clues and messages for me</h2>
+<div id="messages">Loading messages...</div>
+<button class="secondary" id="refreshMessages">Refresh messages</button>
+</section>
+
+<button id="logout">Close my private page</button>
+</div>
+
+<p class="small"><a href="index.html">Back to the event homepage</a></p>
+</main>
+
+<script>
+const API = "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
+let participantToken = "";
+
+async function request(action, extra = {}) {
+  const response = await fetch(API, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      action,
+      token: participantToken,
+      ...extra
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.error) {
+    throw new Error(data.error || "Something went wrong.");
+  }
+
+  return data;
+}
+
+function showStatus(id, message) {
+  document.getElementById(id).textContent = message;
+}
+
+function firstValue(obj, keys) {
+  for (const key of keys) {
+    if (obj && obj[key] !== undefined && obj[key] !== null) {
+      return obj[key];
+    }
+  }
+  return "";
+}
+
+async function login() {
+  const pin = document.getElementById("pin").value.trim();
+
+  if (!/^\d{4}$/.test(pin)) {
+    showStatus("status", "Please enter your four-digit PIN.");
+    return;
+  }
+
+  document.getElementById("loginButton").disabled = true;
+  showStatus("status", "Checking your PIN...");
+
+  try {
+    const result = await request("participant_check", {pin});
+
+    participantToken = firstValue(result, [
+      "token", "participant_token", "session_token", "access_token"
+    ]);
+
+    if (!participantToken) {
+      throw new Error("The server did not return a participant session token. The backend response needs to be checked.");
+    }
+
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("privatePage").classList.remove("hidden");
+
+    const name = firstValue(result, ["name", "participant_name"]);
+    document.getElementById("greeting").textContent =
+      name ? `Hi, ${name}! 💜` : "Welcome! 💜";
+
+    await Promise.all([
+      loadAssignment(),
+      loadWishlist(),
+      loadMessages()
+    ]);
+
+  } catch (error) {
+    showStatus("status", error.message);
+  } finally {
+    document.getElementById("loginButton").disabled = false;
+  }
+}
+
+async function loadAssignment() {
+  const data = await request("get_my_assignment");
+  const assignment = firstValue(data, [
+    "assignment", "receiver", "assigned_to", "name"
+  ]);
+
+  const name = typeof assignment === "string"
+    ? assignment
+    : firstValue(assignment, ["name", "receiver_name"]);
+
+  document.getElementById("assignment").textContent =
+    name || "Your assignment is not available yet.";
+}
+
+async function loadWishlist() {
+  const data = await request("get_my_wishlist");
+  const w = data.wishlist || data;
+
+  document.getElementById("colours").value =
+    firstValue(w, ["favourite_colours", "colors"]);
+  document.getElementById("snacks").value =
+    firstValue(w, ["favourite_snacks"]);
+  document.getElementById("hobbies").value =
+    firstValue(w, ["hobbies"]);
+  document.getElementById("interests").value =
+    firstValue(w, ["interests"]);
+  document.getElementById("ideas").value =
+    firstValue(w, ["gift_ideas"]);
+  document.getElementById("notWanted").value =
+    firstValue(w, ["things_not_wanted"]);
+}
+
+async function saveWishlist() {
+  try {
+    await request("save_my_wishlist", {
+      wishlist: {
+        favourite_colours: document.getElementById("colours").value,
+        favourite_snacks: document.getElementById("snacks").value,
+        hobbies: document.getElementById("hobbies").value,
+        interests: document.getElementById("interests").value,
+        gift_ideas: document.getElementById("ideas").value,
+        things_not_wanted: document.getElementById("notWanted").value
+      }
+    });
+
+    showStatus("wishlistStatus", "Your wishlist has been saved! 💛");
+  } catch (error) {
+    showStatus("wishlistStatus", error.message);
+  }
+}
+
+async function sendClue() {
+  const message = document.getElementById("clue").value.trim();
+
+  if (!message) {
+    showStatus("clueStatus", "Write a clue first.");
+    return;
+  }
+
+  try {
+    await request("send_clue", {message});
+    document.getElementById("clue").value = "";
+    showStatus("clueStatus", "Your clue has been sent! 💌");
+  } catch (error) {
+    showStatus("clueStatus", error.message);
+  }
+}
+
+async function loadMessages() {
+  try {
+    const data = await request("get_my_clues");
+    const messages = data.messages || data.clues || [];
+    const container = document.getElementById("messages");
+
+    container.replaceChildren();
+
+    if (!messages.length) {
+      container.textContent = "No clues or messages yet. Check back soon!";
+      return;
+    }
+
+    messages.forEach(item => {
+      const card = document.createElement("p");
+      card.textContent = firstValue(item, ["message", "clue", "text"]);
+      card.style.padding = "12px";
+      card.style.background = "white";
+      card.style.borderRadius = "10px";
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    showStatus("messages", error.message);
+  }
+}
+
+document.getElementById("loginButton").addEventListener("click", login);
+document.getElementById("saveWishlist").addEventListener("click", saveWishlist);
+document.getElementById("sendClue").addEventListener("click", sendClue);
+document.getElementById("refreshMessages").addEventListener("click", loadMessages);
+
+document.getElementById("logout").addEventListener("click", () => {
+  participantToken = "";
+  document.getElementById("privatePage").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("pin").value = "";
+  showStatus("status", "Your private page is closed.");
+});
+</script>
+</body>
+</html>
+
