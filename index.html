@@ -512,6 +512,70 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 </script>
+<section id="secret-pals-setup" style="max-width:600px;margin:40px auto;padding:24px;background:#f3eaff;border-radius:18px;font-family:Arial,sans-serif;">
+  <h2>Secret Pals – Organiser Setup</h2>
+  <p>Enter your private organiser secret to test the connection.</p>
 
+  <input
+    id="organizerSecret"
+    type="password"
+    placeholder="Your organiser secret"
+    style="width:100%;padding:12px;box-sizing:border-box;margin-bottom:12px;"
+  >
+
+  <button
+    id="testConnection"
+    style="padding:12px 20px;background:#7928ca;color:white;border:0;border-radius:10px;cursor:pointer;"
+  >
+    Test connection
+  </button>
+
+  <p id="connectionResult" aria-live="polite"></p>
+</section>
+
+<script>
+const SUPABASE_URL = "https://kewwchfnscmjfvsxoikt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_BRdw8RssZffbb6-B7wMo3A_3CaZQzhB";
+
+document.getElementById("testConnection").addEventListener("click", async () => {
+  const secret = document.getElementById("organizerSecret").value.trim();
+  const result = document.getElementById("connectionResult");
+
+  if (!secret) {
+    result.textContent = "Please enter your organiser secret.";
+    return;
+  }
+
+  result.textContent = "Testing connection...";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/secret-pals",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "x-organizer-secret": secret
+        },
+        body: JSON.stringify({ action: "organizer_check" })
+      }
+    );
+
+    const data = await response.json();
+
+    if (response.ok && data.status === "authorized") {
+      result.textContent = "Connection successful!";
+      result.style.color = "green";
+    } else {
+      result.textContent = "Connection failed: " + (data.error || "Please check your settings.");
+      result.style.color = "red";
+    }
+  } catch (error) {
+    result.textContent = "Could not reach Supabase. Please check your connection.";
+    result.style.color = "red";
+  }
+});
+</script>
 </body>
 </html>
