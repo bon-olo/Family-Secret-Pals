@@ -60,5 +60,94 @@
 
     <p id="registrationResult"></p>
   </div>
+  
 </body>
 </html>
+<script>
+const API_URL = "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
+const SUPABASE_KEY = "sb_publishable_BRdw8RssZffbb6-B7wMo3A_3CaZQzhB";
+
+const statusText = document.getElementById("publicRegistrationStatus");
+const nameInput = document.getElementById("registrationName");
+const registerButton = document.getElementById("registerButton");
+
+async function checkRegistration() {
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        action: "get_registration"
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+      throw new Error("Could not check registration.");
+    }
+
+    if (data.registration_open) {
+      statusText.textContent = "Registration is open! Join the fun.";
+      registerButton.disabled = false;
+    } else {
+      statusText.textContent = "Registration is currently closed.";
+      registerButton.disabled = true;
+    }
+
+  } catch (error) {
+    statusText.textContent = "Unable to check registration. Please try again later.";
+    registerButton.disabled = true;
+  }
+}
+
+registerButton.addEventListener("click", async function() {
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    statusText.textContent = "Please enter your name first.";
+    return;
+  }
+
+  registerButton.disabled = true;
+  statusText.textContent = "Registering...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        action: "register_participant",
+        name: name
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.error) {
+      throw new Error(data.error || "Registration failed.");
+    }
+
+    statusText.textContent =
+      "You're registered! Your private 4-digit PIN is: " +
+      data.pin +
+      ". Save it somewhere safe. It will only be shown once.";
+
+    nameInput.disabled = true;
+    registerButton.style.display = "none";
+
+  } catch (error) {
+    statusText.textContent = error.message;
+    registerButton.disabled = false;
+    checkRegistration();
+  }
+});
+
+checkRegistration();
+</script>
