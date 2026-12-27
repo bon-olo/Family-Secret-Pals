@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Secret Pals 💜</title>
+<meta name="description" content="One family. A little mystery. A lot of love. Join us for Family Secret Pals 2027!">
+
+<style>
+:root {
+  --purple: #7952b3;
+  --lavender: #e9dcff;
+  --pink: #ff78b7;
+  --yellow: #fff0a8;
+  --turquoise: #8ce5df;
+  --orange: #ffad70;
+  --ink: #35264b;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: var(--ink);
+  background: #fffaff;
+}
+
+header {
+  background: white;
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 15px #0000000c;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--pink);
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px 75px;
+  background: linear-gradient(135deg, var(--lavender), #ffe2f0, var(--yellow), var(--turquoise));
+}
+
+.hero .eyebrow {
+  display: inline-block;
+  background: white;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  color: var(--purple);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  margin: 22px 0 12px;
+  color: var(--purple);
+  line-height: 1.05;
+}
+
+.hero p {
+  font-size: 19px;
+  max-width: 600px;
+  margin: 12px auto;
+  line-height: 1.6;
+}
+
+.hero .date {
+  font-weight: bold;
+  font-size: 20px;
+  margin-top: 25px;
+}
+
+.budget {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 16px 28px;
+  border-radius: 18px;
+  background: var(--orange);
+  color: #442344;
+  font-size: 23px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #e68c50;
+}
+
+section {
+  padding: 65px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 35px;
+  color: var(--purple);
+  margin: 0 0 15px;
+}
+
+.section-intro {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 35px;
+  line-height: 1.7;
+}
+
+.countdown-section {
+  background: white;
+  text-align: center;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 750px;
+  margin: 35px auto 15px;
+}
+
+.time-box {
+  padding: 25px 10px;
+  border-radius: 20px;
+  background: var(--lavender);
+  box-shadow: 0 5px 0 #d2b8f3;
+}
+
+.time-box:nth-child(2) {
+  background: #ffe0ef;
+  box-shadow: 0 5px 0 #f5b4d3;
+}
+
+.time-box:nth-child(3) {
+  background: var(--yellow);
+  box-shadow: 0 5px 0 #e9d77c;
+}
+
+.time-box:nth-child(4) {
+  background: var(--turquoise);
+  box-shadow: 0 5px 0 #66c8c0;
+}
+
+.time-box strong {
+  display: block;
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--purple);
+}
+
+.time-box span {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#countdown-message {
+  font-size: 24px;
+  color: var(--purple);
+  font-weight: 900;
+  margin-top: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.card {
+  background: white;
+  padding: 27px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px #49316c12;
+  border-top: 7px solid var(--pink);
+}
+
+.card:nth-child(2) {
+  border-color: var(--yellow);
+}
+
+.card:nth-child(3) {
+  border-color: var(--turquoise);
+}
+
+.card:nth-child(4) {
+  border-color: var(--orange);
+}
+
+.card .emoji {
+  font-size: 35px;
+}
+
+.card h3 {
+  color: var(--purple);
+  font-size: 21px;
+}
+
+.card p {
+  line-height: 1.65;
+}
+
+.rules-section {
+  background: #f3ecff;
+}
+
+.rules {
+  max-width: 750px;
+  margin: 30px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  background: white;
+  margin: 12px 0;
+  padding: 17px 20px;
+  border-radius: 14px;
+  line-height: 1.5;
+}
+
+.rules li::before {
+  content: "💜 ";
+}
+
+.schedule {
+  max-width: 750px;
+  margin: 30px auto 0;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  padding: 17px 20px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.schedule-time {
+  background: var(--lavender);
+  color: var(--purple);
+  font-weight: 900;
+  padding: 11px;
+  min-width: 90px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.schedule-item:nth-child(even) .schedule-time {
+  background: #ffe0ef;
+}
+
+.schedule-item p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.next-section {
+  text-align: center;
+  background: linear-gradient(135deg, #ffe2f0, var(--lavender));
+}
+
+.next-section p {
+  line-height: 1.7;
+  max-width: 620px;
+  margin: 15px auto;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: var(--purple);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  background: var(--purple);
+  color: white;
+  line-height: 1.7;
+}
+
+@media(max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+
+  .schedule-item {
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💜 FAMILY SECRET PALS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#countdown">Countdown</a>
+    <a href="#how">How it works</a>
+    <a href="#rules">Rules</a>
+    <a href="#schedule">Schedule</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">🎁 OUR FAMILY GET-TOGETHER 2027</div>
+  <h1>Family<br>Secret Pals!</h1>
+  <p><strong>One family. A little mystery. A lot of love.</strong></p>
+  <p>Get ready for surprises, laughter, thoughtful gifts and a day filled with family fun!</p>
+  <div class="date">📅 Saturday, 27 March 2027</div>
+  <div class="budget">🎁 GIFT BUDGET: R500 MAXIMUM</div>
+</section>
+
+<section class="countdown-section" id="countdown">
+  <h2 class="section-title">The Big Countdown! ⏳</h2>
+  <p class="section-intro">The excitement is building! Every second brings us closer to Secret Pals Day.</p>
+
+  <div class="countdown" id="countdown-clock">
+    <div class="time-box">
+      <strong id="days">0</strong>
+      <span>DAYS</span>
+    </div>
+    <div class="time-box">
+      <strong id="hours">00</strong>
+      <span>HOURS</span>
+    </div>
+    <div class="time-box">
+      <strong id="minutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+    <div class="time-box">
+      <strong id="seconds">00</strong>
+      <span>SECONDS</span>
+    </div>
+  </div>
+
+  <div id="countdown-message">Something special is coming! 💜</div>
+</section>
+
+<section id="how">
+  <h2 class="section-title">How It Works 🎉</h2>
+  <p class="section-intro">A little mystery makes everything more exciting. Here's how our family gift exchange works.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🎲</div>
+      <h3>1. Get a Secret Pal</h3>
+      <p>Each participant will be privately assigned one family member to surprise.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎁</div>
+      <h3>2. Choose a Gift</h3>
+      <p>Prepare a thoughtful gift for your Secret Pal. The maximum budget is R500.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🤫</div>
+      <h3>3. Keep It Secret</h3>
+      <p>Don't reveal who you have! Keep everyone guessing until the big reveal.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🥳</div>
+      <h3>4. Celebrate Together</h3>
+      <p>Bring your gift on 27 March 2027 and enjoy our family celebration.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rules-section" id="rules">
+  <h2 class="section-title">Family Rules 💜</h2>
+  <p class="section-intro">Let's keep the day fun, fair and full of love.</p>
+
+  <ul class="rules">
+    <li>Everyone participating gets exactly one Secret Pal.</li>
+    <li>Nobody gets assigned themselves.</li>
+    <li>Keep your Secret Pal a secret until the reveal.</li>
+    <li>The gift budget is R500 maximum per person.</li>
+    <li>Nobody is expected to spend the full R500.</li>
+    <li>Thoughtfulness matters more than the price of a gift.</li>
+    <li>Bring your gift to the family event.</li>
+    <li>Most importantly, have fun and enjoy each other's company!</li>
+  </ul>
+</section>
+
+<section id="schedule">
+  <h2 class="section-title">The Big Day Schedule 🥳</h2>
+  <p class="section-intro">Here's what we've got planned for our special family day.</p>
+
+  <div class="schedule">
+    <div class="schedule-item">
+      <div class="schedule-time">12:00</div>
+      <p>👋 Arrivals and refreshments</p>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">12:30</div>
+      <p>💜 Welcome and introductions</p>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">13:00</div>
+      <p>🍽️ Family lunch</p>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">14:00</div>
+      <p>🎯 Games and activities</p>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">15:00</div>
+      <p>🎁 Gift exchange</p>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">15:45</div>
+      <p>🕵️ Guessing game and big reveal</p>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">16:15</div>
+      <p>🍰 Dessert and family time</p>
+    </div>
+  </div>
+</section>
+
+<section class="next-section">
+  <h2 class="section-title">Let the Mystery Begin! 💌</h2>
+  <p>One family, one special day, lots of surprises. We can't wait to celebrate together!</p>
+  <a class="button" href="#home">Back to the top ↑</a>
+</section>
+</main>
+
+<footer>
+  <strong>💜 Family Secret Pals 2027 💜</strong>
+  <br>
+  One family. A little mystery. A lot of love.
+  <br>
+  Saturday, 27 March 2027
+</footer>
+
+<script>
+const eventDate = new Date("2027-03-27T12:00:00+02:00").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = eventDate - now;
+
+  if (difference <= 0) {
+    document.getElementById("countdown-clock").style.display = "none";
+    document.getElementById("countdown-message").textContent =
+      "🎉 IT'S SECRET PALS DAY! 🎉";
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
