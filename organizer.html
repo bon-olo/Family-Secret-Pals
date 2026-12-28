@@ -2,261 +2,823 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Organiser Dashboard | Family Secret Pals</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eee5ff,#ffe4f2,#fff2c9);color:#39264f}
-nav{max-width:900px;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
-nav a{background:white;color:#8b3db5;text-decoration:none;padding:11px 13px;border-radius:12px;font-weight:bold}
-main{max-width:900px;margin:20px auto;background:white;padding:26px;border-radius:24px;box-shadow:0 8px 30px #5b3b6b20}
-h1{text-align:center;color:#8b3db5}
-h2{color:#a13d91}
-section{margin-top:22px;padding:18px;background:#faf6ff;border-radius:16px}
-input,button{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #d9cce8;font-size:16px}
-button{background:#a43bb0;color:white;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#26a6a0}
-button.danger{background:#bd4768}
-button:disabled{opacity:.5;cursor:not-allowed}
-.status{text-align:center;white-space:pre-wrap;font-weight:bold}
-.hidden{display:none}
-.participant{background:white;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #eadff2}
-.participant button{width:auto;padding:9px 13px}
-.small{text-align:center;color:#766780}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organiser | Family Secret Pals</title>
+  <style>
+    :root {
+      --purple: #7046a8;
+      --pink: #f45b9a;
+      --yellow: #fff0a8;
+      --turquoise: #75d9d0;
+      --orange: #ffad70;
+      --ink: #38264b;
+      --paper: #fffafd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f2e7ff, #fff0f6, #e8fffc);
+      min-height: 100vh;
+    }
+    header {
+      background: var(--purple);
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: white;
+    }
+    nav a {
+      color: var(--purple);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+    }
+    nav a:hover { background: var(--yellow); }
+    main {
+      width: min(900px, 92%);
+      margin: 28px auto;
+    }
+    .panel {
+      background: var(--paper);
+      padding: 22px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 18px #55347716;
+    }
+    h2 { color: var(--purple); margin-top: 0; }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 12px;
+      border: 1px solid #d8c6e8;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    button {
+      border: 0;
+      border-radius: 22px;
+      padding: 11px 17px;
+      margin: 4px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--pink);
+      color: white;
+    }
+    button.secondary { background: var(--purple); }
+    button.turquoise { background: #238f88; }
+    button.orange { background: #d97732; }
+    button.danger { background: #b83256; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .status {
+      padding: 12px;
+      border-radius: 10px;
+      margin: 12px 0;
+      background: var(--yellow);
+      white-space: pre-wrap;
+    }
+    .participant {
+      border: 1px solid #eadcf4;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0;
+      background: white;
+    }
+    .participant strong { display: block; margin-bottom: 8px; }
+    .muted { color: #725f80; font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .warning {
+      background: #fff0d9;
+      padding: 14px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+    footer { text-align: center; padding: 25px; color: #725f80; }
+  </style>
 </head>
 <body>
+<header>
+  <h1>Family Secret Pals</h1>
+  <p>Organiser dashboard</p>
+</header>
 
-<nav aria-label="Main navigation">
-<a href="index.html">🏠 Home</a>
-<a href="homepage.html">🎉 Register</a>
-<a href="participant.html">🎁 My Secret Pal</a>
-<a href="organizer.html">⚙️ Organiser</a>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="homepage.html">Register</a>
+  <a href="participant.html">My Secret Pal</a>
+  <a href="organizer.html">Organiser</a>
 </nav>
 
 <main>
-<h1>⚙️ Organiser Dashboard</h1>
-<p class="small">Family Secret Pals — Saturday 27 March 2027</p>
+  <section class="panel" id="loginPanel">
+    <h2>Organiser login</h2>
+    <p>This area is for the event organiser.</p>
+    <label for="organizerPassword">Organiser password</label>
+    <input id="organizerPassword" type="password" autocomplete="current-password">
+    <button id="loginButton">Log in</button>
+    <div id="loginMessage" class="status hidden" role="status"></div>
+  </section>
 
-<section id="loginSection">
-<h2>Organiser access</h2>
-<p>Enter your organiser password to continue.</p>
-<input type="password" id="organizerPassword" placeholder="Organiser password" autocomplete="current-password">
-<button id="loginButton">Unlock dashboard</button>
-<p id="loginStatus" class="status"></p>
-</section>
+  <div id="dashboard" class="hidden">
+    <section class="panel">
+      <h2>Registration controls</h2>
+      <p id="registrationStatus" class="status">Loading registration status...</p>
+      <button id="openRegistration" class="turquoise">Open registration</button>
+      <button id="closeRegistration" class="orange">Close registration</button>
+      <button id="refreshButton" class="secondary">Refresh participants</button>
+      <div id="registrationMessage" class="status hidden" role="status"></div>
+    </section>
 
-<div id="dashboard" class="hidden">
+    <section class="panel">
+      <h2>Participants</h2>
+      <p class="muted">You can edit names or remove test participants before the draw.</p>
+      <div id="participantList">Loading participants...</div>
+    </section>
 
-<section>
-<h2>📋 Registration status</h2>
-<p id="registrationStatus">Checking...</p>
-<button id="openRegistration">Open registration</button>
-<button id="closeRegistration" class="secondary">Close registration</button>
-<button id="refreshButton" class="secondary">Refresh dashboard</button>
-<p id="registrationMessage" class="status"></p>
-</section>
+    <section class="panel">
+      <h2>Run the Secret Pals draw</h2>
+      <div class="warning">
+        Close registration before running the draw. The draw can only be completed once.
+        Make sure the participant list is correct first.
+      </div>
+      <button id="drawButton" class="orange">Run the draw</button>
+      <div id="drawMessage" class="status hidden" role="status"></div>
+    </section>
 
-<section>
-<h2>👨‍👩‍👧‍👦 Registered participants</h2>
-<p id="participantCount">Loading participants...</p>
-<div id="participantList"></div>
-<p id="participantMessage" class="status"></p>
-</section>
-
-<section>
-<h2>🎁 Secret Pals draw</h2>
-<p>Close registration before running the draw. The draw should only be run once.</p>
-<button id="drawButton" class="danger">Run Secret Pals draw</button>
-<p id="drawMessage" class="status"></p>
-</section>
-
-<button id="logoutButton" class="secondary">Lock dashboard</button>
-</div>
+    <section class="panel">
+      <button id="logoutButton" class="secondary">Log out</button>
+    </section>
+  </div>
 </main>
 
+<footer>One family. A little mystery. A lot of love. 💜</footer>
+
 <script>
-const API = "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
+  const FUNCTION_URL =
+    "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
 
-let organizerSecret = "";
-let drawCompleted = false;
+  const SUPABASE_KEY =
+    "sb_publishable_BRdw8RssZffbb6-B7wMo3A_3CaZQzhB";
 
-async function api(action, extra = {}) {
-  const response = await fetch(API, {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({
-      action,
-      organizer_secret: organizerSecret,
-      ...extra
-    })
-  });
+  let organizerSecret = "";
+  let drawCompleted = false;
 
-  const data = await response.json();
+  const $ = (id) => document.getElementById(id);
 
-  if (!response.ok || data.error) {
-    throw new Error(data.error || "Request failed.");
+  function showMessage(id, message) {
+    const element = $(id);
+    element.textContent = message;
+    element.classList.remove("hidden");
   }
 
-  return data;
-}
+  function hideMessage(id) {
+    $(id).classList.add("hidden");
+  }
 
-function status(id, message) {
-  document.getElementById(id).textContent = message;
-}
+  async function callFunction(action, extra = {}) {
+    const response = await fetch(FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        action,
+        organizer_secret: organizerSecret,
+        ...extra
+      })
+    });
 
-function firstValue(obj, keys) {
-  for (const key of keys) {
-    if (obj && obj[key] !== undefined && obj[key] !== null) {
-      return obj[key];
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error || "The request could not be completed.");
+    }
+
+    return result;
+  }
+
+  async function login() {
+    const password = $("organizerPassword").value;
+    if (!password) {
+      showMessage("loginMessage", "Please enter your organiser password.");
+      return;
+    }
+
+    organizerSecret = password;
+    $("loginButton").disabled = true;
+
+    try {
+      await callFunction("organizer_check");
+      $("loginPanel").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      await refreshAll();
+    } catch (error) {
+      organizerSecret = "";
+      showMessage("loginMessage", error.message);
+    } finally {
+      $("loginButton").disabled = false;
     }
   }
-  return "";
-}
 
-async function login() {
-  const password = document.getElementById("organizerPassword").value;
-
-  if (!password) {
-    status("loginStatus", "Please enter your password.");
-    return;
+  async function refreshAll() {
+    await Promise.all([loadRegistration(), loadParticipants()]);
   }
 
-  organizerSecret = password;
-  status("loginStatus", "Checking access...");
+  async function loadRegistration() {
+    const data = await callFunction("get_registration");
+    drawCompleted = Boolean(data.draw_completed_at);
 
-  try {
-    await api("organizer_check");
+    $("registrationStatus").textContent =
+      "Registration is " +
+      (data.registration_open ? "OPEN" : "CLOSED") +
+      (drawCompleted ? ". The draw has already been completed." : ".");
 
-    document.getElementById("loginSection").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
+    $("openRegistration").disabled =
+      drawCompleted || data.registration_open;
 
-    await refreshDashboard();
-  } catch (error) {
-    organizerSecret = "";
-    status("loginStatus", error.message);
-  }
-}
+    $("closeRegistration").disabled =
+      drawCompleted || !data.registration_open;
 
-async function refreshDashboard() {
-  status("registrationMessage", "Refreshing...");
-  status("participantMessage", "");
-
-  try {
-    const settings = await api("get_registration");
-    const isOpen = firstValue(settings, [
-      "registration_open", "is_open", "open"
-    ]);
-
-    drawCompleted = Boolean(firstValue(settings, [
-      "draw_completed_at", "draw_completed"
-    ]));
-
-    document.getElementById("registrationStatus").textContent =
-      isOpen ? "🟢 Registration is OPEN" : "🔴 Registration is CLOSED";
-
-    document.getElementById("openRegistration").disabled =
-      Boolean(isOpen) || drawCompleted;
-
-    document.getElementById("closeRegistration").disabled =
-      !isOpen;
-
-    document.getElementById("drawButton").disabled =
-      Boolean(isOpen) || drawCompleted;
-
-    document.getElementById("drawMessage").textContent =
-      drawCompleted ? "The draw has already been completed." : "";
-
-    const result = await api("list_participants");
-    const participants = result.participants || [];
-
-    document.getElementById("participantCount").textContent =
-      `${participants.length} participant(s) registered`;
-
-    renderParticipants(participants);
-
-    status("registrationMessage", "Dashboard updated.");
-  } catch (error) {
-    status("registrationMessage", error.message);
-  }
-}
-
-function renderParticipants(participants) {
-  const list = document.getElementById("participantList");
-  list.replaceChildren();
-
-  if (!participants.length) {
-    list.textContent = "No participants registered yet.";
-    return;
+    $("drawButton").disabled = drawCompleted || data.registration_open;
   }
 
-  participants.forEach(person => {
-    const card = document.createElement("div");
-    card.className = "participant";
+  async function setRegistration(open) {
+    hideMessage("registrationMessage");
 
-    const name = document.createElement("strong");
-    name.textContent = firstValue(person, ["name"]) || "Unnamed participant";
+    try {
+      await callFunction("set_registration", { open });
+      showMessage(
+        "registrationMessage",
+        open ? "Registration is now open." : "Registration is now closed."
+      );
+      await loadRegistration();
+    } catch (error) {
+      showMessage("registrationMessage", error.message);
+    }
+  }
 
-    const date = document.createElement("p");
-    date.textContent = person.created_at
-      ? "Registered: " + new Date(person.created_at).toLocaleString()
-      : "";
+  async function loadParticipants() {
+    const container = $("participantList");
+    container.textContent = "Loading participants...";
 
-    card.append(name, date);
-    list.appendChild(card);
-  });
-}
+    try {
+      const result = await callFunction("list_participants");
+      const participants = result.participants || [];
 
-async function setRegistration(open) {
-  const action = open ? "set_registration" : "set_registration";
+      container.replaceChildren();
 
-  try {
-    await api(action, {open});
-    status(
-      "registrationMessage",
-      open ? "Registration opened." : "Registration closed."
+      if (!participants.length) {
+        container.textContent = "No participants have registered yet.";
+        return;
+      }
+
+      for (const participant of participants) {
+        const card = document.createElement("div");
+        card.className = "participant";
+
+        const name = document.createElement("strong");
+        name.textContent = participant.name;
+
+        const date = document.createElement("div");
+        date.className = "muted";
+        date.textContent = participant.created_at
+          ? "Registered: " + new Date(participant.created_at).toLocaleString()
+          : "";
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "Edit name";
+        edit.disabled = drawCompleted;
+        edit.addEventListener("click", () => editParticipant(participant));
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "Delete";
+        remove.disabled = drawCompleted;
+        remove.addEventListener("click", () => deleteParticipant(participant));
+
+        actions.append(edit, remove);
+        card.append(name, date, actions);
+        container.append(card);
+      }
+    } catch (error) {
+      container.textContent = error.message;
+    }
+  }
+
+  async function editParticipant(participant) {
+    const newName = prompt("Enter the participant's new name:", participant.name);
+    if (newName === null) return;
+
+    const name = newName.trim();
+    if (!name) {
+      alert("A participant name cannot be blank.");
+      return;
+    }
+
+    try {
+      await callFunction("update_participant", {
+        participant_id: participant.id,
+        name
+      });
+      await loadParticipants();
+      alert("Participant name updated.");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function deleteParticipant(participant) {
+    const confirmed = confirm(
+      "Delete " + participant.name +
+      " from the participant list? This cannot be undone."
     );
-    await refreshDashboard();
-  } catch (error) {
-    status("registrationMessage", error.message);
+    if (!confirmed) return;
+
+    try {
+      await callFunction("delete_participant", {
+        participant_id: participant.id
+      });
+      await loadParticipants();
+      alert("Participant deleted.");
+    } catch (error) {
+      alert(error.message);
+    }
   }
-}
 
-async function runDraw() {
-  if (!confirm("Are you sure? The Secret Pals draw should only happen once.")) {
-    return;
+  async function runDraw() {
+    const confirmed = confirm(
+      "Are you sure the participant list is final and registration is closed? " +
+      "The draw can only be run once."
+    );
+    if (!confirmed) return;
+
+    $("drawButton").disabled = true;
+    hideMessage("drawMessage");
+
+    try {
+      const result = await callFunction("draw");
+      showMessage(
+        "drawMessage",
+        "The draw is complete! " +
+        result.participant_count + " participants were included."
+      );
+      await refreshAll();
+    } catch (error) {
+      showMessage("drawMessage", error.message);
+      await loadRegistration();
+    }
   }
 
-  const button = document.getElementById("drawButton");
-  button.disabled = true;
-  status("drawMessage", "Running the draw...");
-
-  try {
-    const result = await api("draw");
-    drawCompleted = true;
-    status("drawMessage", result.message || "Draw completed.");
-    await refreshDashboard();
-  } catch (error) {
-    status("drawMessage", error.message);
-    button.disabled = false;
+  function logout() {
+    organizerSecret = "";
+    $("organizerPassword").value = "";
+    $("dashboard").classList.add("hidden");
+    $("loginPanel").classList.remove("hidden");
+    hideMessage("loginMessage");
+    hideMessage("registrationMessage");
+    hideMessage("drawMessage");
   }
-}
 
-document.getElementById("loginButton").addEventListener("click", login);
-document.getElementById("openRegistration").addEventListener("click", () => setRegistration(true));
-document.getElementById("closeRegistration").addEventListener("click", () => setRegistration(false));
-document.getElementById("refreshButton").addEventListener("click", refreshDashboard);
-document.getElementById("drawButton").addEventListener("click", runDraw);
-
-document.getElementById("logoutButton").addEventListener("click", () => {
-  organizerSecret = "";
-  document.getElementById("organizerPassword").value = "";
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("loginSection").classList.remove("hidden");
-  status("loginStatus", "Dashboard locked.");
-});
+  $("loginButton").addEventListener("click", login);
+  $("organizerPassword").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") login();
+  });
+  $("openRegistration").addEventListener("click", () => setRegistration(true));
+  $("closeRegistration").addEventListener("click", () => setRegistration(false));
+  $("refreshButton").addEventListener("click", refreshAll);
+  $("drawButton").addEventListener("click", runDraw);
+  $("logoutButton").addEventListener("click", logout);
 </script>
 </body>
 </html>
+```
 
+**When you've saved `organizer.html` in GitHub, reply `Saved`.** Don't deploy the function yet; I still need to check the backend against all three pages before we switch it on.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organiser | Family Secret Pals</title>
+  <style>
+    :root {
+      --purple: #7046a8;
+      --pink: #f45b9a;
+      --yellow: #fff0a8;
+      --turquoise: #75d9d0;
+      --orange: #ffad70;
+      --ink: #38264b;
+      --paper: #fffafd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f2e7ff, #fff0f6, #e8fffc);
+      min-height: 100vh;
+    }
+    header {
+      background: var(--purple);
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: white;
+    }
+    nav a {
+      color: var(--purple);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+    }
+    nav a:hover { background: var(--yellow); }
+    main {
+      width: min(900px, 92%);
+      margin: 28px auto;
+    }
+    .panel {
+      background: var(--paper);
+      padding: 22px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 18px #55347716;
+    }
+    h2 { color: var(--purple); margin-top: 0; }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 12px;
+      border: 1px solid #d8c6e8;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    button {
+      border: 0;
+      border-radius: 22px;
+      padding: 11px 17px;
+      margin: 4px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--pink);
+      color: white;
+    }
+    button.secondary { background: var(--purple); }
+    button.turquoise { background: #238f88; }
+    button.orange { background: #d97732; }
+    button.danger { background: #b83256; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .status {
+      padding: 12px;
+      border-radius: 10px;
+      margin: 12px 0;
+      background: var(--yellow);
+      white-space: pre-wrap;
+    }
+    .participant {
+      border: 1px solid #eadcf4;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0;
+      background: white;
+    }
+    .participant strong { display: block; margin-bottom: 8px; }
+    .muted { color: #725f80; font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .warning {
+      background: #fff0d9;
+      padding: 14px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+    footer { text-align: center; padding: 25px; color: #725f80; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Family Secret Pals</h1>
+  <p>Organiser dashboard</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="homepage.html">Register</a>
+  <a href="participant.html">My Secret Pal</a>
+  <a href="organizer.html">Organiser</a>
+</nav>
+
+<main>
+  <section class="panel" id="loginPanel">
+    <h2>Organiser login</h2>
+    <p>This area is for the event organiser.</p>
+    <label for="organizerPassword">Organiser password</label>
+    <input id="organizerPassword" type="password" autocomplete="current-password">
+    <button id="loginButton">Log in</button>
+    <div id="loginMessage" class="status hidden" role="status"></div>
+  </section>
+
+  <div id="dashboard" class="hidden">
+    <section class="panel">
+      <h2>Registration controls</h2>
+      <p id="registrationStatus" class="status">Loading registration status...</p>
+      <button id="openRegistration" class="turquoise">Open registration</button>
+      <button id="closeRegistration" class="orange">Close registration</button>
+      <button id="refreshButton" class="secondary">Refresh participants</button>
+      <div id="registrationMessage" class="status hidden" role="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Participants</h2>
+      <p class="muted">You can edit names or remove test participants before the draw.</p>
+      <div id="participantList">Loading participants...</div>
+    </section>
+
+    <section class="panel">
+      <h2>Run the Secret Pals draw</h2>
+      <div class="warning">
+        Close registration before running the draw. The draw can only be completed once.
+        Make sure the participant list is correct first.
+      </div>
+      <button id="drawButton" class="orange">Run the draw</button>
+      <div id="drawMessage" class="status hidden" role="status"></div>
+    </section>
+
+    <section class="panel">
+      <button id="logoutButton" class="secondary">Log out</button>
+    </section>
+  </div>
+</main>
+
+<footer>One family. A little mystery. A lot of love. 💜</footer>
+
+<script>
+  const FUNCTION_URL =
+    "https://kewwchfnscmjfvsxoikt.supabase.co/functions/v1/quick-processor";
+
+  const SUPABASE_KEY =
+    "sb_publishable_BRdw8RssZffbb6-B7wMo3A_3CaZQzhB";
+
+  let organizerSecret = "";
+  let drawCompleted = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function showMessage(id, message) {
+    const element = $(id);
+    element.textContent = message;
+    element.classList.remove("hidden");
+  }
+
+  function hideMessage(id) {
+    $(id).classList.add("hidden");
+  }
+
+  async function callFunction(action, extra = {}) {
+    const response = await fetch(FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        action,
+        organizer_secret: organizerSecret,
+        ...extra
+      })
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error || "The request could not be completed.");
+    }
+
+    return result;
+  }
+
+  async function login() {
+    const password = $("organizerPassword").value;
+    if (!password) {
+      showMessage("loginMessage", "Please enter your organiser password.");
+      return;
+    }
+
+    organizerSecret = password;
+    $("loginButton").disabled = true;
+
+    try {
+      await callFunction("organizer_check");
+      $("loginPanel").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      await refreshAll();
+    } catch (error) {
+      organizerSecret = "";
+      showMessage("loginMessage", error.message);
+    } finally {
+      $("loginButton").disabled = false;
+    }
+  }
+
+  async function refreshAll() {
+    await Promise.all([loadRegistration(), loadParticipants()]);
+  }
+
+  async function loadRegistration() {
+    const data = await callFunction("get_registration");
+    drawCompleted = Boolean(data.draw_completed_at);
+
+    $("registrationStatus").textContent =
+      "Registration is " +
+      (data.registration_open ? "OPEN" : "CLOSED") +
+      (drawCompleted ? ". The draw has already been completed." : ".");
+
+    $("openRegistration").disabled =
+      drawCompleted || data.registration_open;
+
+    $("closeRegistration").disabled =
+      drawCompleted || !data.registration_open;
+
+    $("drawButton").disabled = drawCompleted || data.registration_open;
+  }
+
+  async function setRegistration(open) {
+    hideMessage("registrationMessage");
+
+    try {
+      await callFunction("set_registration", { open });
+      showMessage(
+        "registrationMessage",
+        open ? "Registration is now open." : "Registration is now closed."
+      );
+      await loadRegistration();
+    } catch (error) {
+      showMessage("registrationMessage", error.message);
+    }
+  }
+
+  async function loadParticipants() {
+    const container = $("participantList");
+    container.textContent = "Loading participants...";
+
+    try {
+      const result = await callFunction("list_participants");
+      const participants = result.participants || [];
+
+      container.replaceChildren();
+
+      if (!participants.length) {
+        container.textContent = "No participants have registered yet.";
+        return;
+      }
+
+      for (const participant of participants) {
+        const card = document.createElement("div");
+        card.className = "participant";
+
+        const name = document.createElement("strong");
+        name.textContent = participant.name;
+
+        const date = document.createElement("div");
+        date.className = "muted";
+        date.textContent = participant.created_at
+          ? "Registered: " + new Date(participant.created_at).toLocaleString()
+          : "";
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "Edit name";
+        edit.disabled = drawCompleted;
+        edit.addEventListener("click", () => editParticipant(participant));
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "Delete";
+        remove.disabled = drawCompleted;
+        remove.addEventListener("click", () => deleteParticipant(participant));
+
+        actions.append(edit, remove);
+        card.append(name, date, actions);
+        container.append(card);
+      }
+    } catch (error) {
+      container.textContent = error.message;
+    }
+  }
+
+  async function editParticipant(participant) {
+    const newName = prompt("Enter the participant's new name:", participant.name);
+    if (newName === null) return;
+
+    const name = newName.trim();
+    if (!name) {
+      alert("A participant name cannot be blank.");
+      return;
+    }
+
+    try {
+      await callFunction("update_participant", {
+        participant_id: participant.id,
+        name
+      });
+      await loadParticipants();
+      alert("Participant name updated.");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function deleteParticipant(participant) {
+    const confirmed = confirm(
+      "Delete " + participant.name +
+      " from the participant list? This cannot be undone."
+    );
+    if (!confirmed) return;
+
+    try {
+      await callFunction("delete_participant", {
+        participant_id: participant.id
+      });
+      await loadParticipants();
+      alert("Participant deleted.");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function runDraw() {
+    const confirmed = confirm(
+      "Are you sure the participant list is final and registration is closed? " +
+      "The draw can only be run once."
+    );
+    if (!confirmed) return;
+
+    $("drawButton").disabled = true;
+    hideMessage("drawMessage");
+
+    try {
+      const result = await callFunction("draw");
+      showMessage(
+        "drawMessage",
+        "The draw is complete! " +
+        result.participant_count + " participants were included."
+      );
+      await refreshAll();
+    } catch (error) {
+      showMessage("drawMessage", error.message);
+      await loadRegistration();
+    }
+  }
+
+  function logout() {
+    organizerSecret = "";
+    $("organizerPassword").value = "";
+    $("dashboard").classList.add("hidden");
+    $("loginPanel").classList.remove("hidden");
+    hideMessage("loginMessage");
+    hideMessage("registrationMessage");
+    hideMessage("drawMessage");
+  }
+
+  $("loginButton").addEventListener("click", login);
+  $("organizerPassword").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") login();
+  });
+  $("openRegistration").addEventListener("click", () => setRegistration(true));
+  $("closeRegistration").addEventListener("click", () => setRegistration(false));
+  $("refreshButton").addEventListener("click", refreshAll);
+  $("drawButton").addEventListener("click", runDraw);
+  $("logoutButton").addEventListener("click", logout);
+</script>
+</body>
+</html>
